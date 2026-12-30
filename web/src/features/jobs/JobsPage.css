@@ -3808,4 +3808,86 @@
     min-height: 36px;
     height: 36px;
   }
+  /* 手机端沉浸式全幅排版：无底栏空隙、紧凑顶栏三等分按钮、单行横滑吸顶导航、紧凑二列流水线 */
+  .jobs-paper {
+    min-height: calc(100dvh - 44px);
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  }
+  .jobs-paper .jobs-page {
+    padding: var(--space-3) var(--space-3) 0;
+    gap: var(--space-3);
+  }
+  .jobs-command-header {
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    gap: var(--space-2);
+  }
+  .jobs-command-header__title {
+    font-size: var(--fs-xl);
+  }
+  .jobs-topbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+  }
+  .jobs-topbar__actions .jobs-qsearch {
+    flex: 1 1 100%;
+  }
+  .jobs-topbar__actions .jobs-btn {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2);
+    font-size: var(--fs-xs);
+    min-height: 40px;
+  }
+  .jobs-topbar__actions .jobs-btn svg {
+    flex-shrink: 0;
+  }
+  .jobs-command-header__meta {
+    flex-wrap: wrap;
+    gap: 6px var(--space-3);
+  }
+  .jobs-command-header__meta .jobs-statusbar__group {
+    flex-wrap: wrap;
+    gap: 4px var(--space-2);
+  }
+  .jobs-command-header__meta .jobs-meta-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .jobs-command-header__meta .jobs-quota-mini {
+    flex-shrink: 0;
+  }
+  .jobs-nav-rail {
+    position: sticky;
+    top: var(--jobs-sticky-top, 0px);
+    z-index: 12;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 2px;
+    margin-inline: calc(var(--space-3) * -1);
+    padding: 0 var(--space-3);
+    background: var(--bg);
+  }
+  .jobs-nav-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .jobs-nav-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 40px;
+    padding: 0 var(--space-3);
+  }
+  .jobs-pipeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .jobs-pipeline-step {
+    padding: var(--space-2) var(--space-3);
+  }
+  .jobs-pipeline-step:last-child {
+    grid-column: 1 / -1;
+  }
 }
