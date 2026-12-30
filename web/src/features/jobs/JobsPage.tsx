@@ -1833,7 +1833,7 @@ export default function JobsPage() {
                 ))}
               </div>
             </div>
-            <div className="jobs-form-row">
+            <div className="jobs-form-row jobs-form-row--end">
               <label className="jobs-inline-field" style={{ flex: '1 1 220px' }}>
                 <span>关键词</span>
                 <input className="jobs-input" value={crawlKeyword} onChange={e => setCrawlKeyword(e.target.value)} placeholder="多个用逗号分隔，如 业务运营总监,增长负责人" />
@@ -2376,6 +2376,7 @@ export default function JobsPage() {
                       </button>
                     ))}
                   </div>
+                  <div className="jobs-chat-list">
                   {filteredConversations.length === 0 ? (
                     <div className="jobs-empty" style={{ padding: 'var(--space-5)' }}>
                       <div className="jobs-empty__title">{conversations.length === 0 ? '暂无 HR 会话' : '当前状态暂无会话'}</div>
@@ -2417,6 +2418,7 @@ export default function JobsPage() {
                       </button>
                     ))
                   )}
+                  </div>
                 </div>
 
                 {!activeConv ? (
@@ -2764,19 +2766,19 @@ export default function JobsPage() {
                 <input type="checkbox" checked={syncRebuild} onChange={e => setSyncRebuild(e.target.checked)} />
                 同步前重新生成最新文件
               </label>
-              <button type="button" className="jobs-btn jobs-btn--primary jobs-btn--sm" onClick={() => void handleRebuildResumeOnly()}>
+              <button type="button" className="jobs-btn jobs-btn--primary" onClick={() => void handleRebuildResumeOnly()}>
                 一键生成全套简历（Word + 中文PDF）
               </button>
             </div>
           </div>
 
-          <div className="jobs-two-col">
+          <div className="jobs-two-col jobs-two-col--stretch">
             <div className="jobs-platform-sync-card">
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                 <div className="jobs-platform-badge">B</div>
                 <div>
                   <div style={{ fontWeight: 'var(--fw-semibold)', color: 'var(--ink)' }}>BOSS直聘 · 附件简历</div>
-                  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: '2px' }}>同步最新渲染 PDF 到 BOSS 附件简历（采集时会自动排队，互不干扰）</div>
+                  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: '2px' }}>同步最新渲染文件到 BOSS 附件简历（采集时会自动排队，互不干扰）</div>
                 </div>
               </div>
               <div className="jobs-form-row">
@@ -2790,11 +2792,11 @@ export default function JobsPage() {
                 <div className="jobs-platform-badge">猎</div>
                 <div>
                   <div style={{ fontWeight: 'var(--fw-semibold)', color: 'var(--ink)' }}>猎聘 · 附件简历</div>
-                  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: '2px' }}>同步最新渲染 PDF 到猎聘附件简历（采集时会自动排队，互不干扰）</div>
+                  <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--muted)', marginTop: '2px' }}>同步最新渲染文件到猎聘附件简历（采集时会自动排队，互不干扰）</div>
                 </div>
               </div>
               <div className="jobs-form-row">
-                <button type="button" className="jobs-btn jobs-btn--sm jobs-btn--primary" onClick={() => void handleResumeSync('liepin', false)}>Dry-run 预检</button>
+                <button type="button" className="jobs-btn jobs-btn--sm" onClick={() => void handleResumeSync('liepin', false)}>Dry-run 预检</button>
                 <button type="button" className="jobs-btn jobs-btn--sm jobs-btn--danger" onClick={() => void handleResumeSync('liepin', true)}>确认上传</button>
               </div>
             </div>
@@ -2955,7 +2957,7 @@ export default function JobsPage() {
                   采完自动将高分岗位入队
                 </label>
               </div>
-          <div className="jobs-form-row">
+          <div className="jobs-form-row jobs-form-row--end">
             <label className="jobs-inline-field" style={{ flex: '1 1 200px' }}>
               <span>定时关键词</span>
               <input className="jobs-input" value={schedule.keyword} onChange={e => setSchedule(s => ({ ...s, keyword: e.target.value }))} placeholder="多个用逗号分隔" />
@@ -3111,8 +3113,8 @@ export default function JobsPage() {
           <div className="jobs-box">
             <h2>隐藏公司高风险行业词</h2>
             <p>猎头发布“某国内大型科技公司”这类匿名岗位时，如果行业命中以下关键词，会在卡片上标出橙色预警，提醒先核实是不是现雇主。</p>
-            <input className="jobs-input" value={industriesInput} onChange={e => setIndustriesInput(e.target.value)} placeholder="逗号分隔，如：互联网,消费科技,SaaS" />
-            <div>
+            <div className="jobs-form-row">
+              <input className="jobs-input" value={industriesInput} onChange={e => setIndustriesInput(e.target.value)} placeholder="逗号分隔，如：互联网,消费科技,SaaS" />
               <button
                 type="button"
                 className="jobs-btn"

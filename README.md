@@ -4,6 +4,8 @@
 
 ![Career Workbench Demo](docs/screenshots/demo-overview.png)
 
+![Career Workbench Candidates Master-Detail](docs/screenshots/demo-candidates.png)
+
 ---
 
 ## 为什么做 Career Workbench？

@@ -391,6 +391,7 @@ export function InterviewSchedulerTab({
               setDrafts(prev => ({ ...prev, [iv.id]: { ...draft, [key]: val } }));
             };
 
+            const roundOptions = ROUND_OPTIONS.includes(draft.round) ? ROUND_OPTIONS : [draft.round, ...ROUND_OPTIONS];
             return (
               <article key={iv.id} className={`jobs-card ${iv.status === 'pending_confirm' ? 'jobs-interview-card--pending' : ''} ${hasConflict ? 'jobs-interview-card--conflict' : ''}`}>
                 <div className="jobs-card__top">
@@ -422,7 +423,7 @@ export function InterviewSchedulerTab({
                   </div>
                 )}
 
-                <div className="jobs-form-row">
+                <div className="jobs-iv-grid-3">
                   <select
                     className="jobs-select"
                     aria-label="切换面试形式"
@@ -438,7 +439,7 @@ export function InterviewSchedulerTab({
                     value={draft.round}
                     onChange={e => setField('round', e.target.value)}
                   >
-                    {ROUND_OPTIONS.map(r => <option key={r} value={r}>{r}</option>)}
+                    {roundOptions.map(r => <option key={r} value={r}>{r}</option>)}
                   </select>
                   <input
                     className="jobs-input"
@@ -448,7 +449,7 @@ export function InterviewSchedulerTab({
                   />
                 </div>
 
-                <div className="jobs-form-row">
+                <div className="jobs-iv-grid-2">
                   <input
                     type="datetime-local"
                     className="jobs-input"
@@ -469,7 +470,7 @@ export function InterviewSchedulerTab({
                   </select>
                 </div>
 
-                <div className="jobs-form-row">
+                <div className="jobs-iv-grid-2">
                   <input
                     className="jobs-input"
                     value={draft.confirmedTime}

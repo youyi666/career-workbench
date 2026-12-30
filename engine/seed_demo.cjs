@@ -521,7 +521,7 @@ function seedDemoData({
       jobId: 'demo-1002',
       company: '云帆数科',
       jobTitle: '业务运营总监（增长与渠道）',
-      round: '业务二面',
+      round: '二面业务深聊',
       format: 'onsite',
       interviewer: '陈先生（VP）',
       meetingPlatform: '',

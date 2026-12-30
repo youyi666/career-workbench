@@ -898,7 +898,8 @@
 .jobs-card__time { font-size: var(--fs-xs); color: var(--muted); }
 .jobs-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
-.jobs-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.jobs-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.jobs-two-col--stretch { align-items: stretch; }
 
 .jobs-box {
   display: flex;
@@ -912,8 +913,11 @@
 
 .jobs-box h2 { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-semibold); }
 .jobs-box p { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
-.jobs-form-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.jobs-form-row .jobs-input { flex: 1 1 150px; }
+.jobs-form-row { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
+.jobs-form-row--end { align-items: flex-end; }
+.jobs-form-row > .jobs-input { flex: 1 1 160px; min-width: 140px; }
+.jobs-inline-field .jobs-input,
+.jobs-inline-field .jobs-select { flex: 0 0 auto; width: 100%; min-width: 0; }
 
 .jobs-log {
   margin: 0;
@@ -3262,7 +3266,7 @@
 .jobs-paper .jobs-select,
 .jobs-paper .jobs-textarea,
 .jobs-paper .jobs-queue-textarea {
-  background: var(--bg);
+  background-color: var(--bg);
   border-color: var(--line);
   color: var(--ink);
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
@@ -3382,4 +3386,426 @@
   .jobs-top-pick-row__main { flex-wrap: wrap; }
   .jobs-card__top--ring { align-items: flex-start; }
   .jobs-card__right-score { gap: var(--space-2); }
+}
+
+/* ─── Phase 6：全页控件几何对齐、边界框架与专业化精雕（纯 var(--…) 令牌） ─── */
+
+/* 1. 统一控件高度（specificity 0,5,1 击败 app-shell.css .shell :is(input,select):not(...) 0,4,1 覆盖，消除 44px 与 select 顶置） */
+.jobs-paper :is(input.jobs-input, select.jobs-select):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.jobs-paper .jobs-btn {
+  height: var(--control-h);
+  min-height: var(--control-h);
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+.jobs-paper :is(input.jobs-input, select.jobs-select):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  padding-block: 0;
+  padding-inline: var(--space-3);
+  vertical-align: middle;
+}
+
+.jobs-paper select.jobs-select:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  padding-inline: var(--space-3);
+  line-height: calc(var(--control-h) - 2px);
+  background-color: var(--bg);
+  cursor: pointer;
+}
+
+.jobs-paper .jobs-btn {
+  padding-block: 0;
+  white-space: nowrap;
+}
+
+.jobs-paper .jobs-btn--sm,
+.jobs-paper .jobs-kpi-chip,
+.jobs-paper .jobs-preset-chip {
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.jobs-paper .jobs-qsearch {
+  width: 232px;
+  min-width: 190px;
+}
+
+.jobs-paper .jobs-qsearch input.jobs-qsearch__input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  font-size: var(--fs-xs);
+  padding-block: 0;
+  padding-inline: var(--space-3);
+  line-height: 1.2;
+}
+
+.jobs-paper .jobs-inline-field {
+  min-width: 0;
+}
+
+.jobs-paper .jobs-inline-field > span {
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.jobs-paper .jobs-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.jobs-paper .jobs-toolbar .jobs-input {
+  flex: 1 1 240px;
+  min-width: 180px;
+}
+
+.jobs-paper .jobs-toolbar .jobs-select {
+  flex: 0 0 auto;
+  min-width: 118px;
+}
+
+.jobs-paper .jobs-preset-bar {
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.jobs-paper .jobs-preset-bar__chips {
+  gap: 6px;
+}
+
+.jobs-paper .jobs-preset-bar__meta {
+  margin-left: auto;
+  gap: 6px;
+}
+
+/* 2. 导航标签栏干净焦点环与匀称分隔 */
+.jobs-nav-tab:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.jobs-nav-tab:focus-visible {
+  outline: 2px solid var(--info);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.jobs-tabs__divider {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+  align-self: center;
+  margin: 0 var(--space-2);
+}
+
+/* 3. 总览 Brief 与五步流水线基线对齐 */
+.jobs-briefing__rule-row {
+  grid-template-columns: 16px auto minmax(0, 1fr);
+  gap: 8px;
+}
+
+.jobs-briefing__rule-row > span {
+  white-space: nowrap;
+}
+
+.jobs-pipeline-step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.jobs-pipeline-step .jobs-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.jobs-todo-card {
+  align-items: center;
+}
+
+.jobs-todo-card .jobs-btn {
+  flex-shrink: 0;
+}
+
+/* 4. 候选职位 Master-Detail 双栏等高定界与卡片整齐节奏 */
+.jobs-master-detail {
+  align-items: stretch;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.jobs-master-detail .jobs-list--compact {
+  max-height: clamp(540px, calc(100vh - 230px), 860px);
+  overflow-y: auto;
+  padding-right: 4px;
+  gap: var(--space-2);
+}
+
+.jobs-master-detail .jobs-detail-pane {
+  position: sticky;
+  top: var(--space-3);
+  max-height: clamp(540px, calc(100vh - 230px), 860px);
+  overflow-y: auto;
+}
+
+.jobs-card--compact .jobs-card__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.jobs-card--compact .jobs-card__meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jobs-dim-grid {
+  gap: var(--space-2) var(--space-3);
+  padding: 8px 12px;
+}
+
+.jobs-dim-head {
+  gap: 6px;
+}
+
+.jobs-detail-pane__actions .jobs-form-row {
+  gap: 6px;
+}
+
+/* 5. 四列流程看板等高外框 + 内部独立滚动 + 统一卡片高度 */
+.jobs-kanban-grid {
+  align-items: stretch;
+}
+
+.jobs-kanban-col {
+  height: clamp(460px, calc(100vh - 270px), 740px);
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.jobs-kanban-col__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 2px var(--space-2);
+}
+
+.jobs-kanban-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.7em;
+}
+
+.jobs-kanban-card__meta > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 6. AI 沟通三栏收件箱：单一外框、无三重嵌套描边、单行筛选条、纵向二筛清单 */
+.jobs-paper .jobs-chat-layout {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-xl);
+  background: var(--bg);
+  box-shadow: var(--shadow-soft);
+  gap: 0;
+  overflow: hidden;
+  height: clamp(540px, calc(100vh - 280px), 740px);
+  min-height: 540px;
+}
+
+.jobs-paper .jobs-chat-sidebar,
+.jobs-paper .jobs-chat-main,
+.jobs-paper .jobs-chat-inspector {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  min-height: 0;
+}
+
+.jobs-paper .jobs-chat-sidebar {
+  border-right: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.jobs-paper .jobs-chat-inspector {
+  border-left: 1px solid var(--line-soft);
+  background: color-mix(in srgb, var(--surface-1) 45%, var(--bg));
+  overflow-y: auto;
+}
+
+.jobs-chat-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.jobs-chat-list .jobs-empty {
+  margin: var(--space-3);
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.jobs-chat-filters,
+.jobs-chat-tag-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 6px var(--space-3);
+  gap: 5px;
+}
+
+.jobs-chat-filters::-webkit-scrollbar,
+.jobs-chat-tag-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.jobs-paper .jobs-chat-filters .jobs-preset-chip,
+.jobs-paper .jobs-chat-tag-filters .jobs-preset-chip {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: var(--fs-xs);
+  flex-shrink: 0;
+}
+
+.jobs-paper .jobs-chat-search {
+  padding: 6px var(--space-3);
+}
+
+.jobs-paper .jobs-chat-search input.jobs-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  height: var(--control-h-sm);
+  min-height: var(--control-h-sm);
+  font-size: var(--fs-xs);
+}
+
+.jobs-paper .jobs-chat-cap-card {
+  box-shadow: none;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-1);
+}
+
+.jobs-paper .jobs-chat-main .jobs-chat-stream {
+  max-height: none;
+  min-height: 0;
+}
+
+.jobs-chat-inspector .jobs-checklist {
+  padding: var(--space-3);
+}
+
+.jobs-chat-inspector .jobs-checklist__grid {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.jobs-chat-inspector .jobs-checklist__item {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 10px;
+}
+
+.jobs-chat-inspector .jobs-checklist__val {
+  text-align: right;
+  max-width: 145px;
+}
+
+/* 7. 面试日程结构化栅格表单 */
+.jobs-iv-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.jobs-iv-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.jobs-iv-grid-3 :is(.jobs-input, .jobs-select),
+.jobs-iv-grid-2 :is(.jobs-input, .jobs-select) {
+  width: 100%;
+  min-width: 0;
+}
+
+/* 8. 简历平台同步卡同高与内边距对齐 */
+.jobs-platform-sync-card {
+  height: 100%;
+}
+
+/* 9. 移动端触控尺寸统一抬升 */
+@media (max-width: 1180px) {
+  .jobs-paper .jobs-chat-layout {
+    height: auto;
+    min-height: 0;
+  }
+  .jobs-paper .jobs-chat-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+    max-height: 360px;
+  }
+  .jobs-paper .jobs-chat-inspector {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+  }
+}
+
+@media (max-width: 1080px) {
+  .jobs-master-detail .jobs-list--compact,
+  .jobs-master-detail .jobs-detail-pane {
+    max-height: none;
+    position: static;
+  }
+  .jobs-kanban-col {
+    height: auto;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 767px) {
+  .jobs-paper :is(input.jobs-input, select.jobs-select):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .jobs-paper .jobs-qsearch input.jobs-qsearch__input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .jobs-paper .jobs-chat-search input.jobs-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .jobs-paper :is(.jobs-btn, .jobs-preset-chip) {
+    height: auto;
+    min-height: var(--tap-min);
+  }
+  .jobs-paper select.jobs-select:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    line-height: calc(var(--tap-min) - 2px);
+  }
+  .jobs-paper .jobs-qsearch {
+    width: 100%;
+    min-width: 0;
+  }
+  .jobs-paper .jobs-preset-bar__meta {
+    margin-left: 0;
+    width: 100%;
+  }
+  .jobs-iv-grid-3,
+  .jobs-iv-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .jobs-paper .jobs-chat-filters .jobs-preset-chip,
+  .jobs-paper .jobs-chat-tag-filters .jobs-preset-chip {
+    min-height: 36px;
+    height: 36px;
+  }
 }
