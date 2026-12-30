@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build outputs
+web/dist/
+dist/
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime outputs & databases
+output/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Personal data (keep only *.example.* templates)
+data/*.json
+data/*.md
+data/*.db*
+data/*.pdf
+data/*.docx
+data/*.txt
+!data/*.example.json
+!data/*.example.md
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

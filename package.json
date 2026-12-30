@@ -1,0 +1,38 @@
+{
+  "name": "career-workbench",
+  "version": "0.1.0",
+  "description": "Local-first AI-assisted job search workbench: 5-dim JD scoring, focus triage, Kanban, HR screening rules & interview scheduler (SQLite + React)",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "install:all": "npm install && npm --prefix web install",
+    "build": "npm --prefix web run build",
+    "start": "node server/index.cjs",
+    "demo": "node server/index.cjs --demo",
+    "dev:server": "node server/index.cjs",
+    "dev:web": "npm --prefix web run dev",
+    "seed:demo": "node engine/seed_demo.cjs",
+    "typecheck": "npm --prefix web run typecheck",
+    "test:engine": "node --test engine/tests/*.test.cjs",
+    "test:server": "node --test server/tests/*.test.cjs",
+    "test:web": "npm --prefix web run test",
+    "test": "npm run test:engine && npm run test:server && npm run test:web",
+    "privacy:check": "node scripts/privacy_audit.cjs"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0"
+  },
+  "keywords": [
+    "job-search",
+    "job-tracker",
+    "career",
+    "local-first",
+    "sqlite",
+    "react",
+    "typescript",
+    "ai-assistant"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "_comment": "复制为 data/candidate_profile.json（已 gitignore）后按你的实际背景修改；未创建时自动使用本模板。",
+  "yearsExperience": 8,
+  "englishLevel": "working",
+  "weights": {
+    "functionalFit": 0.30,
+    "industryFit": 0.20,
+    "managementScopeFit": 0.15,
+    "businessScaleFit": 0.15,
+    "differentiatedEdge": 0.20
+  },
+  "targetRoles": [
+    "业务运营总监",
+    "增长负责人",
+    "产品运营负责人",
+    "商业化负责人",
+    "运营负责人"
+  ],
+  "coreFunctions": [
+    "运营",
+    "增长",
+    "商业化",
+    "渠道",
+    "用户增长",
+    "数据分析",
+    "漏斗",
+    "留存",
+    "ROI",
+    "投放",
+    "SOP",
+    "全链路",
+    "项目统筹"
+  ],
+  "platforms": [
+    "Web",
+    "App",
+    "小程序",
+    "内容渠道",
+    "私域",
+    "B2B",
+    "B2C"
+  ],
+  "primaryIndustries": [
+    "互联网",
+    "消费科技",
+    "SaaS",
+    "消费品牌"
+  ],
+  "adjacentIndustries": [
+    "企业服务",
+    "零售",
+    "软件",
+    "人工智能",
+    "数字内容",
+    "电商"
+  ],
+  "managementSignals": [
+    "总监",
+    "负责人",
+    "vp",
+    "总经理",
+    "head",
+    "director",
+    "带队",
+    "团队管理",
+    "梯队",
+    "okr",
+    "sop",
+    "跨部门",
+    "全盘"
+  ],
+  "scaleSignals": [
+    "亿",
+    "千万",
+    "百万",
+    "0-1",
+    "0到1",
+    "0→1",
+    "冷启动",
+    "起盘",
+    "p&l",
+    "损益",
+    "毛利",
+    "预算",
+    "商业化"
+  ],
+  "aiEdgeSignals": [
+    "ai",
+    "人工智能",
+    "智能体",
+    "agent",
+    "自动化",
+    "数字化",
+    "数智",
+    "提效",
+    "工作台",
+    "中台",
+    "数据看板",
+    "飞书",
+    "系统化",
+    "降本增效"
+  ],
+  "expectedMonthlySalaryK": {
+    "min": 25,
+    "ideal": 40
+  },
+  "resumeVariants": {
+    "default": "通用业务运营版",
+    "ai": "AI 增效专项版"
+  }
+}

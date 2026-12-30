@@ -1,0 +1,18 @@
+{
+  "_comment": "复制为 data/job_blocklist.json（已 gitignore）后按需修改。companies 填公司全称或简称，按包含关系匹配；reviewIndustries 用于提示：公司名被隐藏且行业命中这些词的职位，可能来自屏蔽公司，需人工复核。",
+  "companies": [
+    {
+      "name": "示例科技公司A",
+      "reason": "现雇主"
+    },
+    {
+      "name": "Example Corp",
+      "reason": "关联公司"
+    }
+  ],
+  "reviewIndustries": [
+    "互联网",
+    "消费科技",
+    "SaaS"
+  ]
+}
